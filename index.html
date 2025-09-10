@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Registration Form</title>
+<style>
+  /* Reset and base */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+  }
+
+  .container {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px 35px;
+    width: 360px;
+    box-shadow: 0 12px 25px rgb(59 130 246 / 0.3);
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  h2 {
+    text-align: center;
+    color: #1e40af;
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1e3a8a;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1.8px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="tel"]:focus,
+  select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 10px #2563ebaa;
+  }
+
+  .gender-label {
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1e3a8a;
+  }
+
+  .gender-options {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .gender-options label {
+    font-weight: 500;
+    color: #1e40af;
+    cursor: pointer;
+  }
+
+  .gender-options input[type="radio"] {
+    margin-right: 6px;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px 0;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgb(37 99 235 / 0.4);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #1e40af;
+    box-shadow: 0 12px 20px rgb(30 64 175 / 0.6);
+  }
+
+  .error {
+    display: none;
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: -14px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  /* Responsive tweak */
+  @media (max-width: 400px) {
+    .container {
+      width: 100%;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Register</h2>
+  <form id="registrationForm" novalidate>
+    <label for="username">Username</label>
+    <input type="text" id="username" required />
+    <div class="error" id="usernameError">Username is required.</div>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" required />
+    <div class="error" id="emailError">Please enter a valid email.</div>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required />
+    <div class="error" id="passwordError">
+      Password must be at least 6 characters, including letters and numbers.
+    </div>
+
+    <label for="credit">Credit Card Number</label>
+    <input type="text" id="credit" pattern="\d{16}" inputmode="numeric" required />
+    <div class="error" id="creditError">Enter a valid 16-digit credit card number.</div>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" pattern="\d{10}" inputmode="numeric" required />
+    <div class="error" id="phoneError">Enter a valid 10-digit phone number.</div>
+
+    <label class="gender-label">Gender</label>
+    <div class="gender-options">
+      <label><input type="radio" name="gender" value="male" /> Male</label>
+      <label><input type="radio" name="gender" value="female" /> Female</label>
+      <label><input type="radio" name="gender" value="other" /> Other</label>
+    </div>
+    <div class="error" id="genderError">Please select your gender.</div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById("registrationForm");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Hide all errors initially
+    document.querySelectorAll(".error").forEach(el => (el.style.display = "none"));
+
+    let valid = true;
+
+    // Username
+    const username = document.getElementById("username");
+    if (!username.value.trim()) {
+      document.getElementById("usernameError").style.display = "block";
+      valid = false;
+    }
+
+    // Email
+    const email = document.getElementById("email");
+    if (!email.checkValidity()) {
+      document.getElementById("emailError").style.display = "block";
+      valid = false;
+    }
+
+    // Password
+    const password = document.getElementById("password");
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+    if (!passwordRegex.test(password.value)) {
+      document.getElementById("passwordError").style.display = "block";
+      valid = false;
+    }
+
+    // Credit Card
+    const credit = document.getElementById("credit");
+    if (!credit.checkValidity()) {
+      document.getElementById("creditError").style.display = "block";
+      valid = false;
+    }
+
+    // Phone Number
+    const phone = document.getElementById("phone");
+    if (!phone.checkValidity()) {
+      document.getElementById("phoneError").style.display = "block";
+      valid = false;
+    }
+
+    // Gender
+    const gender = document.querySelector('input[name="gender"]:checked');
+    if (!gender) {
+      document.getElementById("genderError").style.display = "block";
+      valid = false;
+    }
+
+    if (valid) {
+      alert("Form submitted successfully!");
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
